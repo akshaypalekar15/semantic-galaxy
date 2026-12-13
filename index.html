@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic Galaxy · Embedding Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#080a13;--edge:#292c40;--muted:#a3a6bd;--violet:#b099ff;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#efeffa;font:14px "Segoe UI",Arial,sans-serif}header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#0c0d18}header{height:70px;border-bottom:1px solid var(--edge)}.brand,.status,.line,.key,.sect{display:flex;align-items:center;gap:10px}.brand{font-size:21px;font-weight:650;letter-spacing:-.8px}.logo{width:37px;height:37px;color:#beaaff}.status,.eyebrow,footer,.mini,#kval{font:11px var(--mono);letter-spacing:.06em}.status{color:#bfbdcf}.status i{background:#76dac2;width:6px;height:6px;border-radius:100%;box-shadow:0 0 9px #6fffb48a}main{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:16px;padding:21px 2vw;min-height:calc(100dvh - 107px)}#space,.panel{border:1px solid var(--edge);border-radius:13px}#space{position:relative;overflow:hidden;min-height:570px;background:radial-gradient(ellipse at 30% 32%,#171328 0,transparent 44%),radial-gradient(ellipse at 72% 65%,#0e1927,transparent 47%),#090c16;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#sky{z-index:1;cursor:grab}#sky:active{cursor:grabbing}.caption,.legend,.viewtools,#tip{position:absolute;z-index:2}.caption{top:22px;left:24px;pointer-events:none}.eyebrow{color:var(--violet);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.caption h1{font-size:clamp(24px,2.3vw,36px);font-weight:550;letter-spacing:-1.3px;margin:6px 0}.mini{color:var(--muted);letter-spacing:0}.legend{bottom:18px;left:20px;display:flex;gap:12px;flex-wrap:wrap;right:118px}.key{font:11px var(--mono);color:#c5c5d5;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--color)}.viewtools{bottom:13px;right:14px;display:flex}.viewtools button{width:29px;height:29px;padding:0;font-size:15px}.panel,.viewtools button,#tip{background:linear-gradient(125deg,#191b2bef,#10121ff2);backdrop-filter:blur(12px)}aside{display:flex;flex-direction:column;gap:12px}.panel{padding:17px 18px}.sect{margin-bottom:14px}.icon{color:#b5a1ff;font-size:18px;width:24px;text-align:center}.sect h2{font-size:15px;margin:0;letter-spacing:-.25px;font-weight:600}.line{justify-content:space-between}.selected{font-size:25px;letter-spacing:-1px;font-weight:580}.badge{font:10px var(--mono);padding:4px 7px;border:1px solid var(--color);border-radius:5px;color:var(--color)}.sub{font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}#bars{display:flex;gap:4px;height:32px;align-items:center;margin:7px 0 12px}#bars i{flex:1;background:#9a82fa;border-radius:2px;min-height:2px}input,select,button{font:inherit;color:inherit}input[type=text],select{border:1px solid #44465b;background:#0c0e19;border-radius:6px;min-width:0;padding:8px}button{cursor:pointer;border:1px solid #3b3d55;border-radius:6px;background:#212335;padding:8px 10px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c9b5ff;outline-offset:2px}.primary{background:#ac94f9;color:#171124;border:0;font-weight:650}.magnet{display:flex;gap:6px}.magnet input{width:100%}.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;margin-bottom:9px}.formula select{width:100%;font-size:12px;padding:7px 1px}.wide{width:100%}.descr{font-size:12px;line-height:1.5;color:var(--muted);margin:-4px 0 12px}#kval{color:#c6b2ff;background:#2b233f;padding:3px 6px;border-radius:4px}input[type=range]{width:100%;height:4px;accent-color:#b59bff;margin:13px 0}#neighbors{list-style:none;padding:0;margin:3px 0 0;max-height:116px;overflow:auto;overscroll-behavior:contain}#neighbors button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:4px 0;font-size:12px}#neighbors small{margin-left:auto;font:11px var(--mono);color:#bab3d2}.feedback{font-size:12px;color:#cbb8ff;margin-top:8px}.feedback:empty{display:none}#tip{pointer-events:none;border:1px solid #504565;border-radius:8px;padding:11px;width:205px;font:11px/1.5 var(--mono);color:#c5bfd9}#tip strong{display:block;color:white;font-size:14px}footer{height:37px;border-top:1px solid var(--edge);color:var(--muted);font-size:10px}.assist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(hover:hover){button:hover{filter:brightness(1.2)}#neighbors button:hover{color:#cbb5ff}}@media(prefers-reduced-motion:no-preference){button{transition:scale 150ms ease-out}button:active{scale:.96}}@media(max-width:850px){main{grid-template-columns:minmax(0,1fr) 254px;gap:9px;padding:10px}.panel{padding:14px}.legend{gap:7px}}@media(max-width:670px){main{display:block}#space{height:62dvh;min-height:430px}aside{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}.inspection{grid-row:span 2}.panel{padding:12px}.caption{left:16px;top:15px}.legend{left:10px;bottom:10px}.status{font-size:9px}footer{height:auto;min-height:38px;gap:10px}}@media(max-width:460px){aside{display:flex}.brand{font-size:18px}header{height:55px}}
+</style>
+</head><body>
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="10"/><ellipse cx="20" cy="20" rx="19" ry="6" transform="rotate(-36 20 20)"/><circle cx="31" cy="9" r="2.5" fill="currentColor"/></svg>Semantic Galaxy</div><span class="status"><i></i> EXPLORER ONLINE</span></header>
+<main><section id="space" aria-label="Interactive three-dimensional word constellation"><canvas id="sky" tabindex="0" aria-label="Word map. Use arrow keys to orbit, plus and minus to zoom."></canvas><div class="caption"><span class="eyebrow">Vector explorer</span><h1>Embedding space</h1><span class="mini" id="stats"></span></div><div class="legend" id="legend"></div><div class="viewtools"><button aria-label="Zoom out" id="out">−</button><button aria-label="Zoom in" id="in">+</button><button aria-label="Reset camera" title="Reset camera" id="reset">⟲</button></div><div id="tip" hidden></div></section>
+<aside><section class="panel inspection"><div class="sect"><span class="icon">◎</span><h2>Node inspector</h2></div><div class="line"><span class="selected" id="selected"></span><span class="badge" id="badge"></span></div><label class="assist" for="inspect">Inspect a word</label><select id="inspect" style="width:100%;margin:9px 0"></select><span class="sub">Vector signature · 12D</span><div id="bars"></div><div class="line"><label for="topk">Nearest neighbors</label><output id="kval"></output></div><input type="range" min="1" max="10" value="3" id="topk"><div class="line sub"><span>Word</span><span>Cosine</span></div><ul id="neighbors"></ul></section>
+<section class="panel"><div class="sect"><span class="icon">✧</span><h2>Word magnet</h2></div><p class="descr">Add a word to its semantic neighborhood.</p><form class="magnet" id="magnet"><input id="word" type="text" placeholder="Word or phrase…" aria-label="Word or phrase" maxlength="80" required><button class="primary">Embed</button></form><div class="feedback" role="status" id="added"></div></section>
+<section class="panel"><div class="sect"><span class="icon">⤨</span><h2>Vector arithmetic</h2></div><div class="formula"><select id="a" aria-label="Vector A"></select>−<select id="b" aria-label="Vector B"></select>+<select id="c" aria-label="Vector C"></select></div><button id="calc" class="wide">Visualize Arithmetic →</button><div class="feedback" id="result" role="status"></div></section></aside></main>
+<footer><span>Drag to orbit · Scroll to zoom · Click to inspect</span><span>12D → 3D</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clusters=[
+ ['Royalty','#bc92ff',[-.61,.38,.05],'King Queen Crown Prince Princess Throne Duke Monarch Knight Castle','royal kingdom palace duchess emperor ruler man woman'],
+ ['Technology','#6abfff',[.51,.43,-.18],'Code Python JavaScript Server Data Algorithm Network Binary Cloud Pixel','tech programming computer software developer ai java coding'],
+ ['Animals','#6ee1bd',[.62,-.27,.15],'Fox Wolf Lion Tiger Panther Bear Otter Deer Lynx Falcon','animal pet dog cat bird mammal wildlife cow cows bull bulls ox oxen cattle bovine calf calves heifer heifers steer steers'],
+ ['Food & Drink','#ffaf68',[-.58,-.35,-.12],'Coffee Tea Bread Apple Honey Cocoa Peach Olive Berry Mocha','food drink fruit meal pizza cooking juice latte'],
+ ['Space','#f486bd',[.01,-.61,.31],'Orbit Moon Mars Comet Nebula Star Saturn Venus Galaxy Pulsar','space planet sun cosmic astronomy asteroid earth stellar']
+];
+const unclassified = clusters.length;
+const styles = [...clusters, ['Unclassified', '#b9bdcb', [0,0,0]]];
+const nodes=[], known=new Map(), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(key){let s=2166136261;for(const ch of key)s=Math.imul(s^ch.charCodeAt(0),16777619);return ()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)}
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]);
+function cosine(a,b){const norm=Math.hypot(...a)*Math.hypot(...b);return norm?Math.max(-1,Math.min(1,a.reduce((s,x,i)=>s+x*b[i],0)/norm)):0}
+function makeVector(word,g){const rand=rng(word.toLowerCase()),v=Array.from({length:12},()=>.34*(rand()-.5));styles[g][2].forEach((x,i)=>v[i]=x+.42*(rand()-.5));if(g!==unclassified)v[3+g]+=1;return v}
+function insert(name,g,v,born=null){const n={name,g,v,pos:v.slice(0,3),born};nodes.push(n);known.set(name.toLowerCase(),n);for(const id of ['inspect','a','b','c'])$(id).add(new Option(name,name));return n}
+clusters.forEach(([title,color,center,words],g)=>{const key=document.createElement('span');key.className='key';key.style.setProperty('--color',color);key.innerHTML='<i class="dot"></i>';key.append(title);$('legend').append(key);words.split(' ').forEach(w=>insert(w,g,makeVector(w,g)))});
+const king=known.get('king'),queen=known.get('queen'),man=insert('Man',0,makeVector('Man',0));insert('Woman',0,add(man.v,sub(queen.v,king.v)));
+let selected,near=[],arrows=[],hover=null;
+function select(n,keep=false){selected=n;if(!keep){arrows=[];$('result').textContent=''}$('selected').textContent=n.name;$('selected').style.cssText='max-width:72%;overflow-wrap:anywhere';$('inspect').value=n.name;$('badge').textContent=styles[n.g][0];$('badge').style.setProperty('--color',styles[n.g][1]);$('bars').replaceChildren(...n.v.map(x=>{const el=document.createElement('i');el.style.height=(4+Math.min(1,Math.abs(x))*27)+'px';el.style.opacity=x<0?.45:.95;el.title=x.toFixed(4);return el}));rank()}
+function rank(){near=nodes.filter(n=>n!==selected).map(n=>({n,s:cosine(selected.v,n.v)})).sort((a,b)=>b.s-a.s).slice(0,+$('topk').value);$('kval').textContent='K = '+near.length;$('neighbors').replaceChildren(...near.map(({n,s})=>{const li=document.createElement('li'),btn=document.createElement('button'),dot=document.createElement('i'),score=document.createElement('small');dot.className='dot';dot.style.setProperty('--color',styles[n.g][1]);score.textContent=s.toFixed(4);btn.append(dot,n.name,score);btn.onclick=()=>select(n);li.append(btn);return li}));$('stats').textContent=nodes.length+' nodes  /  5 clusters'}
+$('inspect').onchange=e=>select(known.get(e.target.value.toLowerCase()));$('topk').oninput=rank;
+$('a').value='King';$('b').value='Man';$('c').value='Woman';select(king);
+$('calc').onclick=()=>{const [a,b,c]=['a','b','c'].map(id=>known.get($(id).value.toLowerCase()).v);const mid=sub(a,b),v=add(mid,c);if(Math.hypot(...v)<1e-10){arrows=[];$('result').textContent='Zero vector · cosine is undefined';return}const best=nodes.reduce((m,n)=>cosine(n.v,v)>cosine(m.v,v)?n:m);arrows=[[0,0,0],a,mid,v];select(best,true);$('result').textContent='≈ '+best.name+' · cosine '+cosine(best.v,v).toFixed(4);fitArrows()};
+for(const id of ['a','b','c'])$(id).onchange=()=>{arrows=[];$('result').textContent=''};
+$('magnet').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('word').value.trim().replace(/\s+/g,' ');
+  if(!name)return;
+  let n=known.get(name.toLowerCase());
+  if(n){
+    $('added').textContent='Inspecting '+n.name;
+  }else{
+    const tokens=name.toLowerCase().split(/[^\p{L}\p{N}]+/u);
+    const scores=clusters.map((cluster,g)=>tokens.reduce((score,token)=>
+      score+(known.get(token)?.g===g?2:cluster[4].split(' ').includes(token)?1:0),0));
+    const max=Math.max(...scores);
+    const g=max?scores.indexOf(max):unclassified;
+    n=insert(name,g,makeVector(name,g),performance.now());
+    $('added').textContent=g===unclassified?'Unclassified · no matching keyword':name+' joined '+clusters[g][0];
+  }
+  select(n);
+  $('word').value='';
+};
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script>
+const sky=$('sky'),ctx=sky.getContext('2d'),space=$('space');
+let T,renderer,camera,controls,scene,geometry,materials,probe,width=0,height=0,yaw=0,pitch=0,zoom=1,drag=null,pointer=null;
+const random=rng('galaxy atlas'),stars=Array.from({length:470},()=>[random(),random(),random()]);
+const edges=nodes.flatMap(n=>nodes.filter(o=>o.g===n.g&&o!==n).sort((a,b)=>Math.hypot(...sub(n.pos,a.pos))-Math.hypot(...sub(n.pos,b.pos))).slice(0,2).map(o=>[n,o]));
+const tint=(hex,alpha)=>hex+Math.round(255*Math.min(1,Math.max(0,alpha))).toString(16).padStart(2,'0');
+function resize(){width=space.clientWidth;height=space.clientHeight;const d=Math.min(devicePixelRatio,2);sky.width=width*d;sky.height=height*d;ctx.setTransform(d,0,0,d,0,0);if(camera){camera.aspect=width/height;camera.fov=2*Math.atan(Math.max(1,1.04/camera.aspect)/3)*180/Math.PI;camera.updateProjectionMatrix();renderer.setSize(width,height,false)}}
+function project(p){if(camera){probe.set(p[0],p[1],p[2]).project(camera);return [(1+probe.x)*width/2,(1-probe.y)*height/2,probe.z<1&&probe.z>=-1]}const x=p[0]*Math.cos(yaw)+p[2]*Math.sin(yaw),z=p[2]*Math.cos(yaw)-p[0]*Math.sin(yaw),y=p[1]*Math.cos(pitch)-z*Math.sin(pitch),depth=z*Math.cos(pitch)+p[1]*Math.sin(pitch),s=Math.min(height,width/1.04)*.5*zoom*3/Math.max(.1,3-depth);return [width/2+x*s,height/2-y*s,true]}
+function reset(){zoom=1;yaw=pitch=0;if(controls){controls.target.set(0,0,0);camera.position.set(0,0,3);controls.update()}}
+function magnify(f){if(camera){probe.copy(camera.position).sub(controls.target);probe.setLength(Math.min(9,Math.max(1.15,probe.length()/f)));camera.position.copy(controls.target).add(probe);controls.update()}else zoom=Math.min(2.6,Math.max(.34,zoom*f))}
+function fitArrows(){reset();const length=Math.max(1,...arrows.map(p=>Math.hypot(...p.slice(0,3))));magnify(1/(length*1.12))}
+$('in').onclick=()=>magnify(1.2);$('out').onclick=()=>magnify(1/1.2);$('reset').onclick=reset;
+function line(p,q,color,lw=1){if(!p[2]||!q[2])return;ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()}
+function glow(x,y,size,color,alpha){const grad=ctx.createRadialGradient(x,y,0,x,y,size);grad.addColorStop(0,tint(color,alpha));grad.addColorStop(.25,tint(color,alpha*.5));grad.addColorStop(1,tint(color,0));circle(x,y,size,grad)}
+function ring(x,y,r,color){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1;ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()}
+function pick(x,y){let best=null,dist=13;for(const n of nodes){if(!n.screen?.[2])continue;const d=Math.hypot(x-n.screen[0],y-n.screen[1]);if(d<dist){best=n;dist=d}}return best}
+function inspectHover(){const n=pointer&&!drag?pick(...pointer):null;if(n!==hover){hover=n;sky.style.cursor=n?'pointer':'';$('tip').hidden=!n;if(n){const title=document.createElement('strong');title.textContent=n.name;const vector=document.createElement('div');vector.textContent='['+n.v.map(x=>x.toFixed(2)).join(', ')+']';$('tip').replaceChildren(title,styles[n.g][0]+' · 12D',vector)}}if(n){$('tip').style.left=Math.max(4,Math.min(width-210,pointer[0]+16))+'px';$('tip').style.top=Math.max(4,Math.min(height-$('tip').offsetHeight-5,pointer[1]+15))+'px'}}
+function label(n,major){const [x,y]=n.screen,color=styles[n.g][1];ctx.font=(major?'600 13px':'11px')+' "Segoe UI", sans-serif';const str=n.name.length>20?n.name.slice(0,19)+'…':n.name;const w=ctx.measureText(str).width;const left=Math.min(width-w-12,x+10);ctx.fillStyle=major?'#171625ef':'#0c0e18af';ctx.fillRect(left-3,y-10,w+7,18);ctx.fillStyle=major?color:'#cccadb';ctx.fillText(str,left,y+3)}
+function frame(time){controls?.update();if(camera)camera.updateMatrixWorld();
+ ctx.clearRect(0,0,width,height);
+ for(const [a,b,c] of stars){const x=((a*width+yaw*c*15)%width+width)%width,y=((b*height+pitch*c*15)%height+height)%height;circle(x,y,c>.95?1.25:.35+c*.45,tint('#ccdaff',.15+c*.55))}
+ clusters.forEach((c,g)=>{const p=project(c[2]);if(p[2])glow(p[0],p[1],Math.min(width,height)*.195,c[1],.085)});
+ for(const n of nodes){if(n.born!==null){const t=reduce?1:Math.min(1,(time-n.born)/1700),s=t*t*(3-2*t);n.pos=n.v.slice(0,3).map(x=>x*s);if(t===1)n.born=null}n.screen=project(n.pos);if(scene){if(!n.mesh){n.mesh=new T.Mesh(geometry,materials[n.g]);scene.add(n.mesh)}n.mesh.position.set(...n.pos)}}
+ if(renderer)renderer.render(scene,camera);
+ for(const [n,o] of edges)line(n.screen,o.screen,tint(styles[n.g][1],.16));
+ inspectHover();
+ const color=styles[selected.g][1];
+ for(const {n} of near){const a=selected.screen,b=n.screen;line(a,b,tint(color,.13),5);line(a,b,tint(color,.8),1);if(a[2]&&b[2]&&!reduce){const t=(time*.00045+nodes.indexOf(n)*.13)%1;circle(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),1.6,'#f5ecff')}}
+ const placed=[];
+ for(const n of nodes){const [x,y,visible]=n.screen;if(!visible)continue;const c=styles[n.g][1],r=n===selected||n===hover?5:2.7+(nodes.indexOf(n)%4)*.48;glow(x,y,r*4,c,.56);circle(x,y,r,c);circle(x-r*.16,y-r*.18,r*.45,'#fff5fc');if(n===selected||n===hover)ring(x,y,r+4,c)}
+ for(const n of [selected,...nodes.filter((n,i)=>i%10<4&&n!==selected)]){const [x,y,vis]=n.screen;if(!vis||placed.some(p=>Math.abs(p[0]-x)<64&&Math.abs(p[1]-y)<16))continue;label(n,n===selected);placed.push([x,y])}
+ const colors=['#c2a3ff','#ffae71','#78e2c7'],ops=['A','−B','+C'];
+ for(let i=1;i<arrows.length;i++){const a=project(arrows[i-1]),b=project(arrows[i]),angle=Math.atan2(b[1]-a[1],b[0]-a[0]);line(a,b,colors[i-1],2);for(const side of [-1,1])line(b,[b[0]-11*Math.cos(angle+side*.48),b[1]-11*Math.sin(angle+side*.48),true],colors[i-1],2);ctx.font='bold 12px monospace';ctx.fillStyle=colors[i-1];ctx.fillText(ops[i-1],(a[0]+b[0])/2,(a[1]+b[1])/2-6)}
+ requestAnimationFrame(frame)}
+function local(e){const r=sky.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+sky.addEventListener('pointerdown',e=>{const p=local(e);drag={p,last:p,moved:false};sky.setPointerCapture(e.pointerId)});
+sky.addEventListener('pointermove',e=>{const p=local(e);pointer=p;if(drag){if(Math.hypot(...sub(p,drag.p))>4)drag.moved=true;if(!controls&&drag.moved){yaw+=(p[0]-drag.last[0])*.008;pitch+=(p[1]-drag.last[1])*.008}drag.last=p}});
+sky.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const n=pick(...local(e));if(n)select(n)}drag=null;pointer=null});
+sky.onpointerleave=()=>pointer=null;sky.onpointercancel=()=>{drag=null;pointer=null};
+sky.addEventListener('wheel',e=>{if(!controls){e.preventDefault();magnify(Math.exp(-e.deltaY*.001))}},{passive:false});
+sky.onkeydown=e=>{const dir={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(dir){e.preventDefault();if(camera){const polar=new T.Spherical().setFromVector3(probe.copy(camera.position).sub(controls.target));polar.theta+=dir[0];polar.phi+=dir[1];polar.makeSafe();camera.position.setFromSpherical(polar).add(controls.target);controls.update()}else{yaw+=dir[0];pitch+=dir[1]}}else if(['+','=','-'].includes(e.key))magnify(e.key==='-'?1/1.2:1.2)};
+new ResizeObserver(resize).observe(space);resize();requestAnimationFrame(frame);
+async function initializeThree(){try{const [three,{OrbitControls}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js')]);const gl=new three.WebGLRenderer({alpha:true,antialias:true});T=three;renderer=gl;gl.setPixelRatio(Math.min(devicePixelRatio,2));space.prepend(gl.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(42,1,.01,50);probe=new T.Vector3();geometry=new T.SphereGeometry(.009,12,8);materials=styles.map(c=>new T.MeshBasicMaterial({color:c[1]}));camera.position.z=3;controls=new OrbitControls(camera,sky);controls.enableDamping=!reduce;controls.enablePan=false;controls.minDistance=1.15;controls.maxDistance=9;resize();reset()}catch{document.querySelector('.status').lastChild.textContent=' CANVAS MODE'}}
+initializeThree();
+</script></body></html>
